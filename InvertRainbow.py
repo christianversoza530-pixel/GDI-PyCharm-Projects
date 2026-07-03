@@ -1,0 +1,21 @@
+import random
+import ctypes
+
+g=ctypes.windll.gdi32
+u=ctypes.windll.user32
+gdc = u.GetDC(0)
+SRCCOPY=0x00CC0020
+SRCINVERT=0x00660046
+SRCAND=0x008800C6
+SRCPAINT=0x00EE0086
+SRCERASE=0x00440328
+NOTSRCCOPY=0x00330008
+NOTSRCERASE=0x001100A6
+MERGEPAINT=0x00990066
+MERGECOPY=0x00C000CA
+PATCOPY=0x00F00021
+PATINVERT=0x005A0049
+DSTINVERT=0x00550009
+PATPAINT=0x00220326
+while True:
+    g.BitBlt(gdc,int(random.randint(10,20)),int(random.randint(30,40)),1920,1080,gdc,int(random.randint(10,20)),int(random.randint(30,40)),MERGEPAINT)
